@@ -1,73 +1,46 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+# Easy Budget API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+MVP built to standardize how budgets are created in the construction industry. Sellers register customers and materials, put together budgets, get the totals calculated automatically and generate a printable budget document.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Developed as a university project (Integrated Project 2).
 
-## Description
+## Highlights
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- **Budgets** – Budgets linked to a seller and a customer, with materials and quantities.
+- **Totals with aggregation** – Total amount, total quantity and item count calculated with a MongoDB aggregation pipeline.
+- **Printable budget** – `GET /budgets/:id/html` returns the budget as an HTML document ready to print.
+- **Materials catalog** – Products grouped by category (hydraulics, electrical, structural), with search and filters.
+- **Customers** – Customer registry with CPF validation.
+- **Auth** – JWT authentication with Passport.
 
-## Installation
+## Stack
 
-```bash
-$ npm install
-```
+NestJS · TypeScript · MongoDB · Mongoose · JWT · Passport · Swagger · Vercel
 
-## Running the app
+## Main endpoints
 
-```bash
-# development
-$ npm run start
+| Method | Route | Description |
+| --- | --- | --- |
+| `*` | `/budgets` | Budgets (CRUD) |
+| `GET` | `/budgets/:id/amounts` | Budget totals |
+| `GET` | `/budgets/:id/html` | Printable budget |
+| `GET` | `/budgets/seller/:id` | Budgets by seller |
+| `*` | `/products-budgets` | Materials in a budget |
+| `*` | `/products` | Materials catalog (search and filters) |
+| `GET` | `/material-categories` | Material categories |
+| `*` | `/customers` | Customers |
+| `*` | `/users` | Users |
 
-# watch mode
-$ npm run start:dev
+Swagger UI: `http://localhost:3000/docs`
 
-# production mode
-$ npm run start:prod
-```
-
-## Test
+## Running locally
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+cp .env.example .env      # fill in MONGO_URI and JWT settings
+npm install
+npm run start:dev
 ```
 
-## Support
+---
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](LICENSE).
+Built by [Silas Santos](https://github.com/silasoli) · [LinkedIn](https://www.linkedin.com/in/silasoli/)
